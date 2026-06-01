@@ -44,8 +44,12 @@ struct AddEntryView: View {
                 
                 Section("Details") {
                     switch type {
-                    case .meal:
-                        TextField("Food", text: $food)
+case .meal:
+                    TextField("Food", text: $food)
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(.primary)
+                        .tint(.orange)
+
                         Picker("Portion", selection: $portion) {
                             ForEach(portions, id: \.self) { Text($0) }
                         }
@@ -83,7 +87,22 @@ struct AddEntryView: View {
                         Stepper("Volume: \(volumeML) ml", value: $volumeML, in: 30...500, step: 10)
                     }
                     
-                    TextField("Notes (Optional)", text: $note, axis: .vertical)
+TextField("Notes (Optional)", text: $note, axis: .vertical)
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(.primary)
+                        .tint(.orange)
+                        .overlay(
+                            ZStack(alignment: .leading) {
+                                if note.isEmpty {
+                                    Text("Notes (Optional)")
+                                        .font(.system(size: 16, weight: .semibold))
+                                        .foregroundStyle(Color.orange)
+                                        .padding(.horizontal, 4)
+                                        .padding(.vertical, 10)
+                                        .allowsHitTesting(false)
+                                }
+                            }
+                        )
                         .lineLimit(3...5)
                 }
             }

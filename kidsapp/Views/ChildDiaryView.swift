@@ -115,7 +115,10 @@ struct ChildDiaryView: View {
                     }
                     
                     if viewModel?.isCheckedIn ?? false {
-                        TextField("Pick-up person", text: $pickUpPerson)
+TextField("Pick-up person", text: $pickUpPerson)
+                            .font(.system(size: 16, weight: .semibold))
+                            .foregroundStyle(.primary)
+                            .tint(.orange)
                         Button {
                             if let error = viewModel?.checkOut(pickUpPerson: pickUpPerson) {
                                 attendanceAlertMessage = error

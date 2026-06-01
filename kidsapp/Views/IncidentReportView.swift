@@ -20,11 +20,20 @@ struct IncidentReportView: View {
             Form {
                 Section("Incident Details") {
                     DatePicker("Date & Time", selection: $timestamp)
-                    TextField("Description", text: $details, axis: .vertical)
+TextField("Description", text: $details, axis: .vertical)
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(.primary)
+                        .tint(.orange)
                         .lineLimit(2...5)
                     TextField("Action Taken", text: $actionTaken, axis: .vertical)
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(.primary)
+                        .tint(.orange)
                         .lineLimit(2...5)
                     TextField("Witnesses", text: $witnesses)
+                        .font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(.primary)
+                        .tint(.orange)
                 }
 
                 Section("Body Map (draw with Apple Pencil)") {

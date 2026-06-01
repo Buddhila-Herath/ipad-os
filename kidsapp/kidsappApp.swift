@@ -29,7 +29,7 @@ struct kidsappApp: App {
                 MilestoneEntry.self
             )
             
-            // Seed sample data on first launch
+            // Seed sample data on first launch hello
             let mainContext = container.mainContext
             Task { @MainActor in
                 SampleData.shared.seed(modelContext: mainContext)
