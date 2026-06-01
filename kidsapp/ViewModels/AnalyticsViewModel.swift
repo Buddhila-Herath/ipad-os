@@ -16,12 +16,16 @@ final class AnalyticsViewModel {
     }
 
     func fetchEntries() {
-        let descriptor = FetchDescriptor<DiaryEntry>(
-            predicate: #Predicate { $0.child?.id == child.id },
-            sortBy: [SortDescriptor(\.timestamp)]
-        )
-        entries = (try? modelContext.fetch(descriptor)) ?? []
+    let descriptor = FetchDescriptor<DiaryEntry>(
+        sortBy: [SortDescriptor(\.timestamp)]
+    )
+
+    let allEntries = (try? modelContext.fetch(descriptor)) ?? []
+
+    entries = allEntries.filter {
+        $0.child?.id == child.id
     }
+}
 
     struct MoodData: Identifiable {
         let id = UUID()

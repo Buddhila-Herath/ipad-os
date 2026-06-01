@@ -18,7 +18,7 @@ struct MilestoneListView: View {
             } else {
                 let grouped = Dictionary(grouping: milestones, by: { $0.area })
                 List {
-                    ForEach(EYFSArea.allCases, id: \.self) { area in
+                    ForEach(MilestoneArea.allCases, id: \.self) { area in
                         if let items = grouped[area], !items.isEmpty {
                             Section(area.rawValue) {
                                 ForEach(items) { milestone in
@@ -69,12 +69,13 @@ struct MilestoneListView: View {
         }
     }
 
+    // FIXED: No predicate needed - filter in memory
     private func fetchMilestones() {
         let descriptor = FetchDescriptor<MilestoneEntry>(
-            predicate: #Predicate { $0.child?.id == child.id },
             sortBy: [SortDescriptor(\.date, order: .reverse)]
         )
-        milestones = (try? modelContext.fetch(descriptor)) ?? []
+        let allMilestones = (try? modelContext.fetch(descriptor)) ?? []
+        milestones = allMilestones.filter { $0.child?.id == child.id }
     }
 
     private func deleteMilestones(in items: [MilestoneEntry], at offsets: IndexSet) {

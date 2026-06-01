@@ -30,8 +30,9 @@ struct kidsappApp: App {
             )
             
             // Seed sample data on first launch
+            let mainContext = container.mainContext
             Task { @MainActor in
-                SampleData.shared.seed(modelContext: container.mainContext)
+                SampleData.shared.seed(modelContext: mainContext)
             }
         } catch {
             fatalError("Failed to initialize SwiftData container: \(error)")

@@ -12,15 +12,19 @@ class DiaryViewModel {
         self.modelContext = modelContext
         self.child = child
     }
-
+    
     func fetchEntries() {
-        let descriptor = FetchDescriptor<Child>(
-            predicate: #Predicate { $0.id == child.id }
-        )
-        if let refreshed = try? modelContext.fetch(descriptor).first {
-            child = refreshed
+        // SwiftData Relationships are observed; we just refresh the in-memory `child` reference.
+        let childID = child.id
+        if let refreshedChild = try? modelContext.fetch(
+            FetchDescriptor<Child>(predicate: #Predicate<Child> { $0.id == childID })
+        ).first {
+            child = refreshedChild
         }
     }
+
+
+
     
     var sortedEntries: [DiaryEntry] {
         let entries = child.diaryEntries.sorted { $0.timestamp > $1.timestamp }
