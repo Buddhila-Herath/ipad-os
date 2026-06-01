@@ -20,7 +20,7 @@ struct IncidentReportView: View {
             Form {
                 Section("Incident Details") {
                     DatePicker("Date & Time", selection: $timestamp)
-TextField("Description", text: $details, axis: .vertical)
+                    TextField("Description", text: $details, axis: .vertical)
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(.primary)
                         .tint(.orange)

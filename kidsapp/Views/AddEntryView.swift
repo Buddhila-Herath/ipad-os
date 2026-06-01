@@ -44,7 +44,7 @@ struct AddEntryView: View {
                 
                 Section("Details") {
                     switch type {
-case .meal:
+                        case .meal:
                     TextField("Food", text: $food)
                         .font(.system(size: 18, weight: .semibold))
                         .foregroundStyle(.primary)
@@ -87,7 +87,7 @@ case .meal:
                         Stepper("Volume: \(volumeML) ml", value: $volumeML, in: 30...500, step: 10)
                     }
                     
-TextField("Notes (Optional)", text: $note, axis: .vertical)
+                    TextField("Notes (Optional)", text: $note, axis: .vertical)
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(.primary)
                         .tint(.orange)

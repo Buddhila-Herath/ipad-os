@@ -19,7 +19,7 @@ struct AddMilestoneSheet: View {
                         }
                     }
                     DatePicker("Date", selection: $date, displayedComponents: .date)
-TextField("Observation", text: $observation, axis: .vertical)
+                    TextField("Observation", text: $observation, axis: .vertical)
                         .font(.system(size: 17, weight: .semibold))
                         .foregroundStyle(.primary)
                         .tint(.orange)

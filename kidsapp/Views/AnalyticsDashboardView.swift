@@ -17,7 +17,7 @@ struct AnalyticsDashboardView: View {
                                 .foregroundStyle(.orange)
                         }
                         .chartYScale(domain: 0...1)
-                        .frame(height: 180)
+                        .frame(height: 0)
                     }
                 }
 
